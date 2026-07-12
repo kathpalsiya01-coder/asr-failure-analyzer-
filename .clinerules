@@ -1,0 +1,8 @@
+# .clinerules
+
+- Always use GROQ_API_KEY from .env, never hardcode API keys
+- Follow the exact folder structure specified in the initial project prompt
+- Build files in the order specified: state.py -> config.py -> nodes one by one -> graph.py -> dashboard
+- After creating each node file, pause and wait for confirmation before moving to the next
+- Write docstrings and type hints on every function
+- Do not skip writing tests for pure functions (wer_node, fusion_node)

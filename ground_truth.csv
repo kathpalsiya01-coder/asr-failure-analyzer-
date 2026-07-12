@@ -1,0 +1,11 @@
+clip_id,filepath,transcript,language_mix,noise_level,accent
+audio1,data/audio_clips/audio1.wav,I will send you the report by tomorrow evening.,english,quiet,indian_english
+audio2,data/audio_clips/audio2.wav,"Yaar, mujhe kal college jana hai for the seminar.",hinglish,quiet,indian_english
+audio3,data/audio_clips/audio3.wav,The candidate's resume shows strong experience in retrieval augmented generation.,english,quiet,indian_english
+audio4,data/audio_clips/audio4.wav,"Bhai, can you send me the invoice by evening please?",hinglish,noisy,indian_english
+audio5,data/audio_clips/audio5.wav,Please schedule a meeting with the engineering team for Thursday.,english,noisy,indian_english
+audio6,data/audio_clips/audio6.wav,"Mera code deploy nahi ho raha, kuch error aa raha hai backend mein.",hinglish,quiet,indian_english
+audio7,data/audio_clips/audio7.wav,The log-odds accumulator combines multiple evidence signals into one score.,english,quiet,indian_english
+audio8,data/audio_clips/audio8.wav,"Aaj traffic bahut zyada hai, main thoda late pahunchunga office.",hinglish,noisy,indian_english
+audio9,data/audio_clips/audio9.wav,Kindly confirm your availability for the interview scheduled next week.,english,quiet,indian_english
+audio10,data/audio_clips/audio10.wav,"Yeh feature abhi production mein deploy karna hai by end of day.",hinglish,noisy,indian_english

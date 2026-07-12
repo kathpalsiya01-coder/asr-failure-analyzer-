@@ -1,0 +1,7 @@
+langgraph
+groq
+faster-whisper
+jiwer
+streamlit
+python-dotenv
+pytest
