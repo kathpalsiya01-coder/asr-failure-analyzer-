@@ -17,10 +17,10 @@ from src.nodes.diagnose import diagnose_node
 from src.nodes.fusion import fusion_node
 from src.nodes.transcribe import transcribe_node
 from src.nodes.wer_score import wer_node
+from src.nodes.narrate import narrate_node
 from src.state import PipelineState
 
-
-def _should_retry(state: PipelineState) -> Literal["diagnose_node", "end"]:
+def _should_retry(state: PipelineState) -> Literal["diagnose_node", "narrate_node"]:
     """Decide whether to retry diagnosis based on fused_score vs WER contradiction.
 
     If fused_score >= threshold but all WER scores are near zero, that's a
@@ -30,15 +30,14 @@ def _should_retry(state: PipelineState) -> Literal["diagnose_node", "end"]:
         state: The current pipeline state.
 
     Returns:
-        "diagnose_node" if retry is needed, "end" otherwise.
+        "diagnose_node" if retry is needed, "narrate_node" otherwise.
     """
     if state["retry_count"] >= MAX_RETRIES:
-        return "end"
+        return "narrate_node"
 
     fused_score = state["fused_score"]
     wer_scores = state["wer_scores"]
 
-    # Check if all WER scores are near zero
     all_wer_near_zero = all(
         wer <= WER_NEAR_ZERO_THRESHOLD for wer in wer_scores.values()
     )
@@ -46,7 +45,7 @@ def _should_retry(state: PipelineState) -> Literal["diagnose_node", "end"]:
     if fused_score >= FUSED_SEVERITY_THRESHOLD and all_wer_near_zero:
         return "diagnose_node"
 
-    return "end"
+    return "narrate_node"
 
 
 def build_pipeline() -> StateGraph:
@@ -62,6 +61,7 @@ def build_pipeline() -> StateGraph:
     workflow.add_node("wer_node", wer_node)
     workflow.add_node("diagnose_node", diagnose_node)
     workflow.add_node("fusion_node", fusion_node)
+    workflow.add_node("narrate_node", narrate_node)
 
     # Set entry point
     workflow.set_entry_point("transcribe_node")
@@ -77,9 +77,11 @@ def build_pipeline() -> StateGraph:
         _should_retry,
         {
             "diagnose_node": "diagnose_node",
-            "end": END,
+            "narrate_node": "narrate_node",
         },
     )
+
+    workflow.add_edge("narrate_node", END)
 
     return workflow.compile()
 
@@ -112,6 +114,8 @@ def run_pipeline_on_clip(
         "failure_diagnosis": {},
         "fused_score": 0.0,
         "retry_count": 0,
+        "narration_text": "",
+        "narration_audio_path": ""
     }
 
     # LangGraph's invoke returns the final state

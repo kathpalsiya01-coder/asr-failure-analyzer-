@@ -179,11 +179,14 @@ if "results" in st.session_state and st.session_state["results"]:
     st.header("🔍 Clip-Level Drilldown")
     st.dataframe(df, use_container_width=True)
 
-    # --- Per-Clip Detail Expander ---
+        # --- Per-Clip Detail Expander ---
     st.header("📄 Per-Clip Details")
     for i, result in enumerate(results):
         with st.expander(f"Clip {i+1}: {Path(result['audio_path']).name}"):
             st.json(result)
+            if result.get("narration_audio_path"):
+                st.subheader("🔊 Narration")
+                st.audio(result["narration_audio_path"])
 
 else:
     st.info("Click 'Run Analysis' in the sidebar to start processing.")

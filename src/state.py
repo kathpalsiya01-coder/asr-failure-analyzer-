@@ -9,18 +9,9 @@ from typing import TypedDict
 
 class PipelineState(TypedDict):
     """State schema for the ASR failure analysis pipeline.
-
-    Attributes:
-        audio_path: Path to the audio file being processed.
-        ground_truth: The ground-truth transcript for the audio clip.
-        metadata: Dictionary containing language_mix, noise_level, and accent.
-        transcripts: Per-engine STT output transcripts.
-        confidences: Per-engine confidence scores from STT.
-        wer_scores: Per-engine Word Error Rate scores.
-        diffs: Per-engine word-level diff lists from jiwer.
-        failure_diagnosis: Per-engine LLM failure diagnosis results.
-        fused_score: Combined failure severity score (0.0 to 1.0).
-        retry_count: Number of retries performed (capped at 1).
+    ... (existing docstring, add two lines below "retry_count"):
+        narration_text: Human-readable summary of the failure diagnosis, ready for TTS.
+        narration_audio_path: Path to the synthesized audio file (WAV) of the narration.
     """
 
     audio_path: str
@@ -33,3 +24,5 @@ class PipelineState(TypedDict):
     failure_diagnosis: dict[str, dict]
     fused_score: float
     retry_count: int
+    narration_text: str
+    narration_audio_path: str

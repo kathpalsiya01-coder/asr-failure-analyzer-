@@ -108,8 +108,18 @@ def report_node(all_results: list[dict[str, Any]]) -> str:
             ],
             temperature=LLM_TEMPERATURE,
             max_tokens=LLM_MAX_TOKENS,
+            reasoning_effort="low",
         )
         summary = response.choices[0].message.content or ""
+
+        # Fallback in case the model still returns empty content
+        # (e.g. reasoning tokens consumed the full budget)
+        if not summary.strip():
+            summary = (
+                f"Best engine: {best_engine}. Worst engine: {worst_engine}. "
+                "LLM returned an empty summary — try increasing LLM_MAX_TOKENS "
+                "in config.py. Review the per-clip results in the dashboard for details."
+            )
     except Exception as e:
         summary = (
             f"Best engine: {best_engine}. "

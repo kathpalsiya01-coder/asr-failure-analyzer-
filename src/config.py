@@ -18,9 +18,12 @@ if not GROQ_API_KEY:
 GROQ_STT_MODEL: str = "whisper-large-v3-turbo"
 FASTER_WHISPER_TINY_MODEL: str = "tiny"
 FASTER_WHISPER_BASE_MODEL: str = "base"
+GROQ_TTS_MODEL = "canopylabs/orpheus-v1-english"
+GROQ_TTS_VOICE = "hannah"  
+TTS_OUTPUT_DIR = "data/audio_clips/narrations"
 
 # LLM judge constants
-LLM_MODEL: str = "llama-3.3-70b-versatile"
+LLM_MODEL: str = "openai/gpt-oss-120b"
 LLM_TEMPERATURE: float = 0.2
 LLM_MAX_TOKENS: int = 1024
 
